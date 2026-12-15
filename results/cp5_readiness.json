@@ -12,7 +12,7 @@
     ],
     "cost_per_solved_vnd": 6.1503,
     "latency_p95_ms": 2461,
-    "known_limits": 3,
+    "known_limits": 4,
     "rollback_plan": true,
     "paired": {
       "both_pass": 18,

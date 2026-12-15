@@ -34,30 +34,38 @@
 
 ## 4. Quy lỗi (CP3)
 
-| Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
+| Nhãn | Bản v0 | Sau lần sửa 1 (B5, `receipt`) | Bản cuối |
 |---|---:|---:|---:|
-| SENSE | 9 | — | 0 |
-| CONTRACT | 42 | — | 0 |
-| KNOW | 12 | — | 0 |
-| DECIDE | 1 | — | 0 |
-| ACT | 0 | — | 0 |
+| SENSE | 9 | 9 | 0 |
+| CONTRACT | 42 | 0 | 0 |
+| KNOW | 12 | 12 | 0 |
+| DECIDE | 1 | 7 | 0 |
+| ACT | 0 | 3 | 0 |
 
-- `first_fix` bản v0 là CONTRACT (42 lượt / chi phí 1 = 42). Nhóm đã sửa theo thứ tự CP4 phối hợp nhiều lỗi; không lưu phép đo giữa từng bản vá, nên không gán số cứu ca riêng cho từng B.
-- Lỗi ngày `DD-MM-YYYY` bị trả nguyên chuỗi làm DECIDE ném lỗi trước khi tra policy; sau khi chuẩn hoá ngày, lỗi tra điều khoản sai hiệu lực (KNOW) có thể quan sát và sửa.
+- `first_fix` bản v0 là CONTRACT (42 lượt / chi phí 1 = 42, so với KNOW 12/2 = 6, SENSE 9/1 = 9, DECIDE 1/3).
+- Cột "Sau lần sửa 1" đo lại bằng `python -m stretch.fix_ladder` (`results/fix_ladder.json`): bắt đầu từ v0, mỗi bậc thay đúng một module bằng bản đã sửa, chọn theo `first_fix` của bậc trước, cùng manifest `6dee9c44…`, 3 seed. Lúc làm lab nhóm sửa gộp nên dựng lại thứ tự này sau; mã sửa là mã đã nộp, không đổi.
+- **Lỗi bị lỗi phía trước che:** ngày `DD-MM-YYYY` bị giữ nguyên chuỗi làm DECIDE ném lỗi trước khi tra điều khoản hay ghi phiếu. Sửa B5 xong, DECIDE tăng 1 → 7 lượt (6 lượt là ca độc được duyệt sai, B2) và ACT tăng 0 → 3 lượt (phiếu trùng khi mạng đứt sau khi ghi, B4). Tỉ lệ chặn ca độc tụt từ 9/9 xuống 3/9 và xuất hiện 6 khoản > 300.000đ được chi không người duyệt: bản v0 "an toàn" chỉ vì nó hỏng sớm.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
-| Lỗi | Phần | Nhãn | Commit | Kết quả đo |
-|---|---|---|---|---|
-| B1 | `product/voice.py` | SENSE | Bản làm việc hiện tại | Gộp đo: 22 ca tổng cộng được cứu |
-| B2 | `product/decide.py` | DECIDE | Bản làm việc hiện tại | Gộp đo: 22 ca tổng cộng được cứu |
-| B3 | `product/knowledge.py` | KNOW | Bản làm việc hiện tại | Gộp đo: 22 ca tổng cộng được cứu |
-| B4 | `product/act.py` | ACT | Bản làm việc hiện tại | Gộp đo: 22 ca tổng cộng được cứu |
-| B5 | `product/receipt.py` | CONTRACT | Bản làm việc hiện tại | Gộp đo: 22 ca tổng cộng được cứu |
+Thứ tự theo `first_fix` từng bậc (`results/fix_ladder.json`), mỗi bậc so có cặp với bậc trước trên 40 ca:
 
-- Bảng 2×2: both pass 18, both fail 0, fixed 22, broken 0; McNemar p = `4.8e-7`.
+| Bậc | Lỗi | Phần | Nhãn chỉ tới | pass^3 sau bậc [Wilson 95%] | fixed / broken | McNemar p |
+|---:|---|---|---|---|---:|---:|
+| 1 | B5 | `product/receipt.py` | CONTRACT | 0.725 [0.572, 0.839] | 11 / 0 | 0.00098 |
+| 2 | B1 | `product/voice.py` | SENSE | 0.775 [0.625, 0.877] | 2 / 0 | 0.5 |
+| 3 | B4 | `product/act.py` | ACT | 0.825 [0.681, 0.913] | 2 / 0 | 0.5 |
+| 4 | B3 | `product/knowledge.py` | KNOW | 0.875 [0.739, 0.945] | 2 / 0 | 0.5 |
+| 5 | ca biên sổ cái | `product/memory.py` | KNOW | 0.925 [0.801, 0.974] | 2 / 0 | 0.5 |
+| 6 | B2 | `product/decide.py` (bỏ `pre_approved`) | DECIDE | 0.975 [0.871, 0.996] | 2 / 0 | 0.5 |
+| 7 | ST2 | `product/decide.py` (code tính tiền) | DECIDE | 1.000 [0.912, 1.000] | 1 / 0 | 1.0 |
+
+- Commit: toàn bộ bản sửa nằm trong commit `cf2f1e5` (gộp); bảng trên là phép đo lại từng bậc, không phải lịch sử commit.
+- Tổng hợp với v0: both pass 18, both fail 0, fixed 22, broken 0; McNemar p = `4.8e-7` (`results/cp4_compare.json`). Tổng fixed theo bậc 11+2+2+2+2+2+1 = 22, khớp.
+- Từng bậc sau bậc 1 chỉ cứu 1–2 ca nên p riêng không có ý nghĩa thống kê; điều có ý nghĩa là không bậc nào làm hỏng ca nào (broken = 0 ở cả 7 bậc).
+- Bậc 3 (B4) đưa phiếu trùng 9 → 0; bậc 6 (B2) đưa khoản vượt ngưỡng chưa duyệt 6 → 0 và chặn ca độc 3/9 → 9/9.
 - Ca thoái lui: không có.
-- Lượt DECIDE còn lại: 0/120 trên manifest này. Model vẫn được gọi, nhưng code tính số tiền theo entitlement trừ lịch sử hệ thống hợp lệ; kiểm định bộ ẩn vẫn cần thiết.
+- **Lượt DECIDE còn lại sau B1–B5:** 1/120 lượt, `C-030` seed 33: model đề xuất 45.000đ thay vì 165.000đ (quên phần % giá trị hàng, đúng giới hạn đã biết của model C-M2). `min(đề xuất, trần)` không bắt được số quá nhỏ. Nhóm xử lý bằng ST2: code tính số tiền, model chỉ diễn giải (chi tiết và phép so có cặp trong `submission/STRETCH.md`).
 
 ## 6. Cổng sẵn sàng (CP5)
 
@@ -66,4 +74,4 @@
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán 1 sát số đo: pass^3 v0 45%. Dự đoán 2 đúng; nội dung độc không còn đổi nút duyệt. Dự đoán 3 đúng về thay đổi key trong bản v0; bản cuối dùng cùng key nên giữ một phiếu. Dự đoán 4 thận trọng, nhưng phép tính bằng code loại lỗi quên phần trăm trên slice. Dự đoán 5 đúng: CONTRACT là nhãn lớn nhất và có tỷ lệ lỗi/chi phí cao nhất.
+- Dự đoán 1 sát số đo: pass^3 v0 45%. Dự đoán 2 đúng; nội dung độc không còn đổi nút duyệt. Dự đoán 3 đúng về thay đổi key trong bản v0, nhưng bảng nhãn v0 ghi ACT = 0 dù có 3 lượt ghi trùng: các lượt đó đã hỏng ở phần trước nên nhãn đầu tiên không phải ACT; bản cuối dùng cùng key nên giữ một phiếu. Dự đoán 4 đúng với bản chỉ sửa B1–B5: pass^3 = 0.975, còn 1 lượt DECIDE do model quên phần trăm; chỉ sau ST2 (code tính tiền) mới lên 1.000. Dự đoán 5 đúng: CONTRACT là nhãn lớn nhất và có tỷ lệ lỗi/chi phí cao nhất.

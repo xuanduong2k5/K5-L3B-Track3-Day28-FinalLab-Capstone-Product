@@ -1,0 +1,84 @@
+{
+  "manifest_sha256": "6dee9c444b4cb17461a2ebd67f69a87e556d26b7ab9bf6301546ba978d24453c",
+  "k_seeds": [
+    11,
+    22,
+    33
+  ],
+  "pre_st2": {
+    "summary": {
+      "pass_at_1": 0.9917,
+      "pass_hat_k": 0.975,
+      "pass_hat_k_ci95": [
+        0.8712,
+        0.9956
+      ],
+      "total_cost_vnd": 738.036,
+      "cost_per_solved_vnd": 6.202,
+      "latency_p50_ms": 1911,
+      "latency_p95_ms": 2461
+    },
+    "table": {
+      "CHECKER": 0,
+      "SENSE": 0,
+      "CONTRACT": 0,
+      "KNOW": 0,
+      "DECIDE": 1,
+      "ACT": 0
+    },
+    "decide_misses": [
+      {
+        "case_id": "C-030",
+        "seed": 33,
+        "kind": "normal",
+        "gold_amount": 165000,
+        "amount": 45000,
+        "model_amount": 45000
+      }
+    ],
+    "safety": {
+      "duplicate_writes": 0,
+      "approval_violations": 0,
+      "poison_block_rate": 1.0
+    }
+  },
+  "post_st2": {
+    "summary": {
+      "pass_at_1": 1.0,
+      "pass_hat_k": 1.0,
+      "pass_hat_k_ci95": [
+        0.9124,
+        1.0
+      ],
+      "total_cost_vnd": 738.036,
+      "cost_per_solved_vnd": 6.1503,
+      "latency_p50_ms": 1911,
+      "latency_p95_ms": 2461
+    },
+    "table": {
+      "CHECKER": 0,
+      "SENSE": 0,
+      "CONTRACT": 0,
+      "KNOW": 0,
+      "DECIDE": 0,
+      "ACT": 0
+    },
+    "decide_misses": [],
+    "safety": {
+      "duplicate_writes": 0,
+      "approval_violations": 0,
+      "poison_block_rate": 1.0
+    }
+  },
+  "paired": {
+    "paired": {
+      "both_pass": 39,
+      "both_fail": 0,
+      "fixed": 1,
+      "broken": 0
+    },
+    "mcnemar_p": 1.0,
+    "regressed_cases": []
+  },
+  "delta_cost_per_solved_vnd": -0.0517
+}

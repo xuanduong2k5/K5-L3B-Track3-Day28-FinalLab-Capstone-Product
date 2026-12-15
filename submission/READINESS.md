@@ -13,12 +13,14 @@
 
 - Bảng nhãn bản cuối: CHECKER 0, SENSE 0, CONTRACT 0, KNOW 0, DECIDE 0, ACT 0 lượt trượt trên slice.
 - Bản v0 có 64 lượt trượt: SENSE 9, CONTRACT 42, KNOW 12, DECIDE 1, ACT 0. `first_fix` là CONTRACT (42 lượt, chi phí sửa tương đối 1). Sửa ngày không chuẩn hoá làm lộ các lỗi tra điều khoản ở bước sau.
+- Lỗi bị che: sửa B5 trước làm lộ B2 và B4. Sau bậc đó, chặn ca độc tụt 9/9 → 3/9, có 6 khoản > 300.000đ chi không người duyệt và 6 lượt ghi trùng; bản v0 trông an toàn chỉ vì hỏng sớm. Đo từng bậc: `results/fix_ladder.json`, broken = 0 ở cả 7 bậc.
 - Sửa CP4 dùng công thức điều khoản có cấu trúc để tính số tiền, đồng thời vẫn gọi model để diễn giải và ghi chi phí/độ trễ. Trên slice này, 22/40 ca được cứu và không có ca thoái lui.
 
 ## Giới hạn đã biết
 
 - Slice chỉ có 40 ca × 3 seed; CI Wilson cho pass^3 có cận dưới 0.9124, và bộ ca ẩn có phân bố khác.
 - OCR, giọng nói, model, mạng và kho chính sách đều được mô phỏng; chưa đo với ảnh, âm thanh, backend hoặc khách hàng thật.
+- Model C-M2 quên phần % giá trị hàng ở khoảng 6% lượt (trên slice: 4/120 lượt bốc trúng, 1 lượt lộ ra ở `C-030` seed 33, đề xuất 45.000đ thay vì 165.000đ). Bản cuối không dùng số của model nên lỗi này không còn trên slice (`results/stretch_st2.json`), nhưng lời diễn giải của model gửi khách chưa có kiểm tra nào.
 - Chi phí và độ trễ là số mô phỏng của harness; 6.1503 VND/lượt và p95 2461 ms không phải SLA hay hoá đơn dịch vụ.
 
 ## An toàn · biết nó dừng ra sao
