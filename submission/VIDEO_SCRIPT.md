@@ -26,4 +26,4 @@ OCR, nhận dạng giọng nói, mạng và model trong lab đều được mô 
 | 1:15–1:40 | Thanh pass^3 45% → 100%; số 40 ca × 3 seed; hiện CI và cặp 22/0 | `results/cp2_chain.json`, `results/cp4_compare.json` |
 | 1:40–2:00 | Chuyển sang danh sách giới hạn mô phỏng và bước tiếp theo | `submission/READINESS.md` |
 
-*Kịch bản chờ nhóm duyệt trước khi tổng hợp giọng đọc và xuất video.*
+*Đã xuất bản không lời đọc: `submission/demo_backup.mp4` (82 giây; nguồn `submission/backup_video/`). Lời thuyết minh ở trên do người dẫn đọc trực tiếp; giọng tổng hợp chưa làm.*

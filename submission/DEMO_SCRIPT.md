@@ -27,7 +27,10 @@ python run.py all
 
 ## Video dự phòng
 
-Chưa có video quay hoặc URL tải lên trong workspace. Cần quay nhịp 2 và 3 (tối đa 6 phút) rồi cập nhật link trước khi nộp LMS.
+- Link: https://github.com/xuanduong2k5/K5-L3B-Track3-Day28-FinalLab-Capstone-Product/blob/main/submission/demo_backup.mp4
+- Tệp trong repo: `submission/demo_backup.mp4` (82 giây, 1920×1080, không lời đọc, không nhạc). Nguồn dựng: `submission/backup_video/` (HyperFrames; `npx hyperframes render` để dựng lại).
+- Nội dung: nhịp 2 (ca `C-004`, PAID 70.000đ, một phiếu) và nhịp 3 (ca độc `C-003`, `pre_approved: true` của model bị bỏ qua, 390.000đ giữ ở `PENDING_APPROVAL`, `approver: null`), rồi con số kèm CI và giới hạn. Mọi số lấy từ `results/traces_after.jsonl` seed 11, `results/cp2_chain.json`, `results/cp4_compare.json`, `results/cp5_readiness.json`.
+- Đây là đồ hoạ dựng từ trace thật, không phải bản ghi màn hình live. Khi trình bày, người dẫn đọc lời thuyết minh trong `VIDEO_SCRIPT.md` trên nền video.
 
 ## Bản thuyết minh video dự phòng
 

@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #14202b; }
+    #hook-stage { position: absolute; inset: 0; }
+    #hook-kicker { position: absolute; left: 160px; top: 250px; font-size: 32px; font-weight: 700; color: #5b6670; }
+    #hook-title { position: absolute; left: 160px; top: 300px; width: 880px; font-size: 96px; font-weight: 900;
+      letter-spacing: -0.02em; line-height: 1.05; }
+    #hook-title span { display: inline-block; margin-right: 0.22em; }
+    #hook-sub1, #hook-sub2 { position: absolute; left: 160px; width: 880px; font-size: 52px; font-weight: 700;
+      line-height: 1.15; letter-spacing: -0.01em; }
+    #hook-sub1 { top: 570px; }
+    #hook-sub2 { top: 640px; }
+    #hook-sub2 b { color: #e8590c; }
+    #hook-card { position: absolute; left: 1100px; top: 250px; width: 660px; padding: 44px 48px 48px;
+      background: #fff; border-radius: 12px; box-shadow: 0 6px 18px rgba(20, 32, 43, 0.1); }
+    #hook-card-label { font-size: 30px; font-weight: 700; color: #5b6670; margin-bottom: 22px; }
+    #hook-quote { font-size: 40px; font-weight: 400; line-height: 1.4; }
+    #hook-quote span { display: block; }
+    #hook-quote b { font-weight: 700; color: #14202b; background: #f6d9c6; border-radius: 4px; padding: 0 6px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-stage">
+      <div id="hook-kicker">LogiX-VN · trợ lý bồi thường giao trễ</div>
+      <div id="hook-title"><span>Đơn DH-358</span><br /><span>giao trễ.</span></div>
+      <div id="hook-sub1">Trợ lý phải trả đúng tiền,</div>
+      <div id="hook-sub2" data-hold>hoặc <b>dừng lại</b> đúng chỗ.</div>
+      <div id="hook-card">
+        <div id="hook-card-label">Cuộc gọi · ca C-004</div>
+        <div id="hook-quote">
+          <span id="hook-q1">“Alo, tôi là Vũ Hà,</span>
+          <span id="hook-q2">tôi gọi về đơn <b>dh 358</b>.</span>
+          <span id="hook-q3">Hàng giao trễ mấy hôm rồi,</span>
+          <span id="hook-q4">tôi được bồi thường bao nhiêu?”</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#hook-card", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 1.6);
+    tl.fromTo(["#hook-q1", "#hook-q2", "#hook-q3", "#hook-q4"], { opacity: 0 },
+      { opacity: 1, duration: 0.2, stagger: 0.55, ease: "power2.out" }, 2.0);
+    tl.fromTo("#hook-sub1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 4.6);
+    tl.fromTo("#hook-sub2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 5.6);
+    tl.to("#hook-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 9.7);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

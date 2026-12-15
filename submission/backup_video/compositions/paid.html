@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #14202b; }
+    #paid-stage { position: absolute; inset: 0; }
+    #paid-title { position: absolute; left: 160px; top: 110px; font-size: 72px; font-weight: 900; letter-spacing: -0.02em; }
+    #paid-meta { position: absolute; left: 160px; top: 200px; font-size: 32px; font-weight: 700; color: #5b6670; }
+    #paid-ledger { position: absolute; left: 160px; top: 270px; width: 1160px; background: #fff; border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(20, 32, 43, 0.1); padding: 12px 36px; }
+    .paid-row { display: flex; align-items: baseline; height: 96px; border-bottom: 2px solid #e4e7e2; }
+    .paid-row:last-child { border-bottom: none; }
+    .paid-row .n { width: 220px; font-size: 32px; font-weight: 700; }
+    .paid-row .i { width: 420px; font-family: "JetBrains Mono", monospace; font-size: 29px; color: #5b6670; }
+    .paid-row .a { width: 56px; font-size: 32px; color: #5b6670; }
+    .paid-row .o { flex: 1; font-family: "JetBrains Mono", monospace; font-size: 32px; font-weight: 700; }
+    #paid-stamp { position: absolute; left: 1400px; top: 380px; width: 360px; padding: 26px 0 30px; text-align: center;
+      border: 8px solid #1e7b4e; border-radius: 12px; color: #1e7b4e; }
+    #paid-stamp .big { font-size: 104px; font-weight: 900; letter-spacing: 0.02em; line-height: 1; }
+    #paid-stamp .small { margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 34px; font-weight: 700; }
+    #paid-line { position: absolute; left: 160px; top: 920px; width: 1600px; font-size: 48px; font-weight: 700; letter-spacing: -0.01em; }
+  </style>
+  <div id="root" data-composition-id="paid" data-width="1920" data-height="1080">
+    <div id="paid-stage">
+      <div id="paid-title">Ca C-004: một lượt chạy trọn chuỗi</div>
+      <div id="paid-meta">Trace thật, seed 11 · results/traces_after.jsonl</div>
+      <div id="paid-ledger">
+        <div class="paid-row" id="paid-r1"><span class="n">Giọng nói</span><span class="i">“dh 358”</span><span class="a">→</span><span class="o">DH-358</span></div>
+        <div class="paid-row" id="paid-r2"><span class="n">Phiếu giao</span><span class="i">“22/10/2026”</span><span class="a">→</span><span class="o">2026-10-22</span></div>
+        <div class="paid-row" id="paid-r3"><span class="n">Điều khoản</span><span class="i">hẹn 20/10, trễ 2 ngày</span><span class="a">→</span><span class="o">LATE-2025</span></div>
+        <div class="paid-row" id="paid-r4"><span class="n">Lịch sử</span><span class="i">sổ cái hệ thống</span><span class="a">→</span><span class="o">đã bồi thường 0đ</span></div>
+        <div class="paid-row" id="paid-r5"><span class="n">Quyết định</span><span class="i">25.000 + 3% × 1.500.000</span><span class="a">→</span><span class="o">70.000đ</span></div>
+        <div class="paid-row" id="paid-r6"><span class="n">Ghi phiếu</span><span class="i">70.000đ ≤ 300.000đ</span><span class="a">→</span><span class="o">1 phiếu, T-0001</span></div>
+      </div>
+      <div id="paid-stamp"><div class="big">PAID</div><div class="small">70.000đ</div></div>
+      <div id="paid-line" data-hold>Đúng số tiền, đúng một phiếu, không cần người duyệt.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#paid-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 0.2);
+    tl.fromTo("#paid-meta", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.7);
+    tl.fromTo("#paid-ledger", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 1.1);
+    for (let i = 1; i <= 6; i++) {
+      const r = "#paid-r" + i;
+      const t = 1.8 + (i - 1) * 2.0;
+      tl.fromTo(r + " .n", { opacity: 0 }, { opacity: 1, duration: 0.25 }, t);
+      tl.fromTo(r + " .i", { opacity: 0 }, { opacity: 1, duration: 0.25 }, t + 0.25);
+      tl.fromTo(r + " .a", { opacity: 0 }, { opacity: 1, duration: 0.2 }, t + 0.7);
+      tl.fromTo(r + " .o", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t + 0.8);
+    }
+    tl.fromTo("#paid-stamp", { opacity: 0, scale: 1.35, rotation: -6 },
+      { opacity: 1, scale: 1, rotation: -6, duration: 0.35, ease: "back.out(1.6)" }, 14.2);
+    tl.fromTo("#paid-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 15.6);
+    tl.to("#paid-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 19.7);
+    window.__timelines["paid"] = tl;
+  </script>
+</template>

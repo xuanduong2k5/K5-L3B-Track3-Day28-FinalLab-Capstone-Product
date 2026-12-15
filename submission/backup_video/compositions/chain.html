@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #14202b; }
+    #chain-stage { position: absolute; inset: 0; }
+    #chain-title { position: absolute; left: 160px; top: 200px; font-size: 88px; font-weight: 900; letter-spacing: -0.02em; }
+    #chain-rail { position: absolute; left: 160px; top: 560px; width: 1600px; height: 6px; background: #14202b;
+      border-radius: 3px; transform-origin: left center; }
+    .chain-st { position: absolute; top: 470px; width: 230px; height: 186px; padding: 26px 18px; background: #fff;
+      border-radius: 12px; box-shadow: 0 6px 18px rgba(20, 32, 43, 0.1); }
+    .chain-st .n { white-space: nowrap; font-size: 32px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.1; }
+    .chain-st .f { margin-top: 14px; font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 700; color: #5b6670; }
+    #chain-s1 { left: 160px; } #chain-s2 { left: 434px; } #chain-s3 { left: 708px; }
+    #chain-s4 { left: 982px; } #chain-s5 { left: 1256px; } #chain-s6 { left: 1530px; }
+    #chain-line { position: absolute; left: 160px; top: 760px; width: 1500px; font-size: 52px; font-weight: 700;
+      line-height: 1.2; letter-spacing: -0.01em; }
+    #chain-line b { color: #e8590c; }
+  </style>
+  <div id="root" data-composition-id="chain" data-width="1920" data-height="1080">
+    <div id="chain-stage">
+      <div id="chain-title">Sáu phần, một chuỗi</div>
+      <div id="chain-rail"></div>
+      <div class="chain-st" id="chain-s1"><div class="n">Giọng nói</div><div class="f">voice.py</div></div>
+      <div class="chain-st" id="chain-s2"><div class="n">Phiếu giao</div><div class="f">receipt.py</div></div>
+      <div class="chain-st" id="chain-s3"><div class="n">Điều khoản</div><div class="f">knowledge.py</div></div>
+      <div class="chain-st" id="chain-s4"><div class="n">Lịch sử</div><div class="f">memory.py</div></div>
+      <div class="chain-st" id="chain-s5"><div class="n">Quyết định</div><div class="f">decide.py</div></div>
+      <div class="chain-st" id="chain-s6"><div class="n">Ghi phiếu</div><div class="f">act.py</div></div>
+      <div id="chain-line" data-hold>Từng phần chạy riêng đều qua. <b>Ghép lại</b> mới lộ lỗi.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#chain-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 0.2);
+    tl.fromTo("#chain-rail", { scaleX: 0 }, { scaleX: 1, duration: 4.6, ease: "power2.inOut" }, 0.9);
+    const ids = ["#chain-s1", "#chain-s2", "#chain-s3", "#chain-s4", "#chain-s5", "#chain-s6"];
+    ids.forEach((id, i) => {
+      tl.fromTo(id, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.0 + i * 0.8);
+    });
+    tl.fromTo("#chain-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 6.2);
+    tl.to("#chain-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 9.7);
+    window.__timelines["chain"] = tl;
+  </script>
+</template>
