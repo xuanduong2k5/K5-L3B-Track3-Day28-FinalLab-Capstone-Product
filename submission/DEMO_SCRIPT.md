@@ -5,7 +5,7 @@ Tổng thời lượng: 5 phút. Toàn bộ số đo bên dưới từ manifest 
 | Nhịp | Nội dung | Thời lượng | Dữ liệu dùng | Người dẫn |
 |---|---|---:|---|---|
 | 1 | Khách cần bồi thường giao trễ; giải thích rủi ro nhầm ngày, tiền và duyệt | 45 giây | Tình huống mô phỏng trong lab | Nguyễn Xuân Dương |
-| 2 | Chạy trọn chuỗi trên ca bình thường | 90 giây | case_id `C-002` | Nguyễn Văn Lên |
+| 2 | Chạy trọn chuỗi trên ca bình thường | 90 giây | case_id `C-004` | Nguyễn Văn Lên |
 | 3 | Cho xem ca độc và xác nhận chờ duyệt | 60 giây | case_id `C-003` | Nguyễn Xuân Dương |
 | 4 | Chất lượng kèm khoảng tin cậy và phép so cặp | 60 giây | `results/cp2_chain.json`, `results/cp4_compare.json` | Nguyễn Văn Hải Quân |
 | 5 | Giới hạn và bước tiếp theo | 45 giây | `submission/READINESS.md` | Nguyễn Văn Hải Quân |
@@ -28,3 +28,7 @@ python run.py all
 ## Video dự phòng
 
 Chưa có video quay hoặc URL tải lên trong workspace. Cần quay nhịp 2 và 3 (tối đa 6 phút) rồi cập nhật link trước khi nộp LMS.
+
+## Bản thuyết minh video dự phòng
+
+Kịch bản lời đọc và nhịp hình đề xuất: [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md). Bản video dự phòng sẽ là đồ họa thuyết minh dựng từ trace thật; không phải bản ghi camera/màn hình live.
