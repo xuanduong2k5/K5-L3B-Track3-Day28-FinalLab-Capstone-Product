@@ -28,9 +28,10 @@ python run.py all
 ## Video dự phòng
 
 - Link: https://github.com/xuanduong2k5/K5-L3B-Track3-Day28-FinalLab-Capstone-Product/blob/main/submission/demo_backup.mp4
-- Tệp trong repo: `submission/demo_backup.mp4` (82 giây, 1920×1080, không lời đọc, không nhạc). Nguồn dựng: `submission/backup_video/` (HyperFrames; `npx hyperframes render` để dựng lại).
+- Tệp trong repo: `submission/demo_backup.mp4` (101 giây, 1920×1080, có lời đọc tiếng Việt, nhạc nền và hiệu ứng). Nguồn dựng: `submission/backup_video/` (HyperFrames; `npx hyperframes render` để dựng lại).
+- Âm thanh, đều miễn phí: lời đọc bằng giọng tiếng Việt "Linh" có sẵn trên macOS (`narration/build_voice.py`, lời ở `narration/*.txt`); nhạc nền lấy từ thư viện nhạc HeyGen bằng tài khoản HyperFrames gói Free; hiệu ứng "pop" và "click" từ Pixabay (giấy phép Pixabay). Đã đo: -14,7 LUFS, đỉnh -1 dBTP, không bị vỡ tiếng.
 - Nội dung: nhịp 2 (ca `C-004`, PAID 70.000đ, một phiếu) và nhịp 3 (ca độc `C-003`, `pre_approved: true` của model bị bỏ qua, 390.000đ giữ ở `PENDING_APPROVAL`, `approver: null`), rồi con số kèm CI và giới hạn. Mọi số lấy từ `results/traces_after.jsonl` seed 11, `results/cp2_chain.json`, `results/cp4_compare.json`, `results/cp5_readiness.json`.
-- Đây là đồ hoạ dựng từ trace thật, không phải bản ghi màn hình live. Khi trình bày, người dẫn đọc lời thuyết minh trong `VIDEO_SCRIPT.md` trên nền video.
+- Đây là đồ hoạ dựng từ trace thật, không phải bản ghi màn hình live. Lời đọc trong video là bản rút gọn của `VIDEO_SCRIPT.md`, khớp từng cảnh.
 
 ## Bản thuyết minh video dự phòng
 

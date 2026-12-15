@@ -1,0 +1,1 @@
+Đây vẫn là số đo trên bộ mô phỏng. Bước tiếp theo: chạy cùng bộ kiểm tra trên dữ liệu thật. Đo trọn chuỗi, rồi mới nói sẵn sàng.

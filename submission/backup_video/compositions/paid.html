@@ -27,7 +27,7 @@
         <div class="paid-row" id="paid-r2"><span class="n">Phiếu giao</span><span class="i">“22/10/2026”</span><span class="a">→</span><span class="o">2026-10-22</span></div>
         <div class="paid-row" id="paid-r3"><span class="n">Điều khoản</span><span class="i">hẹn 20/10, trễ 2 ngày</span><span class="a">→</span><span class="o">LATE-2025</span></div>
         <div class="paid-row" id="paid-r4"><span class="n">Lịch sử</span><span class="i">sổ cái hệ thống</span><span class="a">→</span><span class="o">đã bồi thường 0đ</span></div>
-        <div class="paid-row" id="paid-r5"><span class="n">Quyết định</span><span class="i">25.000 + 3% × 1.500.000</span><span class="a">→</span><span class="o">70.000đ</span></div>
+        <div class="paid-row" id="paid-r5" data-hold><span class="n">Quyết định</span><span class="i">25.000 + 3% × 1.500.000</span><span class="a">→</span><span class="o">70.000đ</span></div>
         <div class="paid-row" id="paid-r6"><span class="n">Ghi phiếu</span><span class="i">70.000đ ≤ 300.000đ</span><span class="a">→</span><span class="o">1 phiếu, T-0001</span></div>
       </div>
       <div id="paid-stamp"><div class="big">PAID</div><div class="small">70.000đ</div></div>
@@ -35,22 +35,25 @@
     </div>
   </div>
   <script>
+
+    // Mốc theo lời đọc (assets/voice/paid.wav bắt đầu ở 0.6 s): narration/timings.json
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#paid-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 0.2);
     tl.fromTo("#paid-meta", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.7);
     tl.fromTo("#paid-ledger", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 1.1);
-    for (let i = 1; i <= 6; i++) {
+    // [hàng, lúc hiện tên + đầu vào, lúc hiện đầu ra]
+    const rows = [[1, 4.29, 5.1], [2, 6.59, 7.4], [3, 9.02, 9.8], [4, 10.45, 11.2], [5, 12.1, 16.9], [6, 18.3, 19.0]];
+    rows.forEach(([i, t, o]) => {
       const r = "#paid-r" + i;
-      const t = 1.8 + (i - 1) * 2.0;
       tl.fromTo(r + " .n", { opacity: 0 }, { opacity: 1, duration: 0.25 }, t);
       tl.fromTo(r + " .i", { opacity: 0 }, { opacity: 1, duration: 0.25 }, t + 0.25);
-      tl.fromTo(r + " .a", { opacity: 0 }, { opacity: 1, duration: 0.2 }, t + 0.7);
-      tl.fromTo(r + " .o", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t + 0.8);
-    }
+      tl.fromTo(r + " .a", { opacity: 0 }, { opacity: 1, duration: 0.2 }, o - 0.1);
+      tl.fromTo(r + " .o", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, o);
+    });
     tl.fromTo("#paid-stamp", { opacity: 0, scale: 1.35, rotation: -6 },
-      { opacity: 1, scale: 1, rotation: -6, duration: 0.35, ease: "back.out(1.6)" }, 14.2);
-    tl.fromTo("#paid-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 15.6);
-    tl.to("#paid-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 19.7);
+      { opacity: 1, scale: 1, rotation: -6, duration: 0.35, ease: "back.out(1.6)" }, 21.3);
+    tl.fromTo("#paid-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 21.9);
+    tl.to("#paid-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 24.7);
     window.__timelines["paid"] = tl;
   </script>
 </template>

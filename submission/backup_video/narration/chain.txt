@@ -1,0 +1,1 @@
+Trợ lý được ghép từ sáu phần. Từng phần chạy riêng đều qua kiểm tra. Nhưng chỉ khi ghép lại, lỗi mới lộ ra.

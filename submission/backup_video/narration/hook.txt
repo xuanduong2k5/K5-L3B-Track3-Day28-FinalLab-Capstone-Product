@@ -1,0 +1,1 @@
+Một khách gọi tới. Đơn hàng giao trễ, và họ muốn biết mình được bồi thường bao nhiêu. Trợ lý phải trả đúng tiền, hoặc biết dừng lại đúng chỗ.

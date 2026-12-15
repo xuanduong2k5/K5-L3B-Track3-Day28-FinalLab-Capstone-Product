@@ -1,8 +1,8 @@
 # SPEC · Video dự phòng Demo Day (nhịp 2 + nhịp 3)
 
 GOAL:    Hội đồng thấy một ca chạy trọn chuỗi trả đúng tiền, một ca độc bị giữ ở PENDING_APPROVAL, và con số có khoảng tin cậy; tin rằng "sẵn sàng" là kết luận đo được, không phải lời hứa.
-OUTPUT:  HyperFrames, 1920 x 1080, 30 fps, không lời đọc (chữ lớn dẫn chuyện), không nhạc (chưa đăng nhập HeyGen).
-TIME:    82 s x 30 = 2460 frame. s1 0–10, s2 10–20, s3 20–40, s4 40–58, s5 58–72, s6 72–82.
+OUTPUT:  HyperFrames, 1920 x 1080, 30 fps. Lời đọc tiếng Việt macOS "Linh" (miễn phí, chạy máy), nhạc nền catalog HeyGen ở 0.14, hiệu ứng Pixabay đóng gói sẵn: pop trên hai con dấu, click nhẹ trên nét gạch.
+TIME:    101 s x 30 = 3030 frame. s1 0–12, s2 12–22, s3 22–47, s4 47–68, s5 68–88, s6 88–101. Lời đọc là đồng hồ (narration/timings.json).
 LOOK:    Bàn điều phối kho: nền bê tông sáng #E4E7E2, thẻ giấy trắng #FFFFFF bo 12 px, bóng 0 6 18 rgba(20,32,43,.10).
          Mực #14202B, chữ phụ #5B6670. Một màu nhấn cam an toàn #E8590C, chỉ cho chỗ đang bị kiểm (chữ độc, ngưỡng duyệt).
          Dấu PAID xanh #1E7B4E, dấu PENDING_APPROVAL cam đậm #B54708. Ca độc: nền tràn sang #F2E6DC.

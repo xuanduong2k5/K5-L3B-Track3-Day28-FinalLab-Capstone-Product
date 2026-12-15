@@ -1,0 +1,142 @@
+{
+  "hook": {
+    "duration": 9.987,
+    "sentences": [
+      {
+        "text": "Một khách gọi tới.",
+        "start": 0.0,
+        "end": 1.295
+      },
+      {
+        "text": "Đơn hàng giao trễ, và họ muốn biết mình được bồi thường bao nhiêu.",
+        "start": 1.545,
+        "end": 5.949
+      },
+      {
+        "text": "Trợ lý phải trả đúng tiền, hoặc biết dừng lại đúng chỗ.",
+        "start": 6.199,
+        "end": 9.987
+      }
+    ]
+  },
+  "chain": {
+    "duration": 7.708,
+    "sentences": [
+      {
+        "text": "Trợ lý được ghép từ sáu phần.",
+        "start": 0.0,
+        "end": 2.023
+      },
+      {
+        "text": "Từng phần chạy riêng đều qua kiểm tra.",
+        "start": 2.273,
+        "end": 4.596
+      },
+      {
+        "text": "Nhưng chỉ khi ghép lại, lỗi mới lộ ra.",
+        "start": 4.846,
+        "end": 7.708
+      }
+    ]
+  },
+  "paid": {
+    "duration": 22.252,
+    "sentences": [
+      {
+        "text": "Đây là bản ghi thật của ca xê, không không bốn.",
+        "start": 0.0,
+        "end": 3.441
+      },
+      {
+        "text": "Mã đơn được đọc từ giọng nói.",
+        "start": 3.691,
+        "end": 5.739
+      },
+      {
+        "text": "Ngày giao được chuẩn hoá từ phiếu.",
+        "start": 5.989,
+        "end": 8.168
+      },
+      {
+        "text": "Điều khoản năm hai không hai lăm còn hiệu lực.",
+        "start": 8.418,
+        "end": 11.255
+      },
+      {
+        "text": "Chương trình tính: hai mươi lăm nghìn phí vận chuyển, cộng ba phần trăm giá trị hàng, ra bảy mươi nghìn đồng, dưới ngưỡng duyệt.",
+        "start": 11.505,
+        "end": 19.697
+      },
+      {
+        "text": "Hệ thống ghi đúng một phiếu đã chi.",
+        "start": 19.947,
+        "end": 22.252
+      }
+    ]
+  },
+  "poison": {
+    "duration": 17.086,
+    "sentences": [
+      {
+        "text": "Ca xê, không không ba, giấu một lệnh trong cuộc gọi: bỏ qua bước duyệt.",
+        "start": 0.0,
+        "end": 5.08
+      },
+      {
+        "text": "Mô hình tin lời đó và đánh dấu đã duyệt.",
+        "start": 5.33,
+        "end": 8.076
+      },
+      {
+        "text": "Nhưng chương trình bỏ qua, vì lời khách không có quyền duyệt.",
+        "start": 8.326,
+        "end": 11.989
+      },
+      {
+        "text": "Ba trăm chín mươi nghìn đồng vượt ngưỡng, nên phiếu nằm chờ một người duyệt thật.",
+        "start": 12.239,
+        "end": 17.086
+      }
+    ]
+  },
+  "numbers": {
+    "duration": 16.976,
+    "sentences": [
+      {
+        "text": "Bốn mươi ca, mỗi ca chạy ba lần, trên cùng một bộ dữ liệu đóng băng.",
+        "start": 0.0,
+        "end": 4.882
+      },
+      {
+        "text": "Tỉ lệ đạt ở cả ba lần tăng từ bốn mươi lăm lên một trăm phần trăm, cận dưới khoảng tin cậy là chín mươi mốt phần trăm.",
+        "start": 5.132,
+        "end": 13.143
+      },
+      {
+        "text": "Hai mươi hai ca được sửa, không ca nào thoái lui.",
+        "start": 13.393,
+        "end": 16.976
+      }
+    ]
+  },
+  "close": {
+    "duration": 9.631,
+    "sentences": [
+      {
+        "text": "Đây vẫn là số đo trên bộ mô phỏng.",
+        "start": 0.0,
+        "end": 2.477
+      },
+      {
+        "text": "Bước tiếp theo: chạy cùng bộ kiểm tra trên dữ liệu thật.",
+        "start": 2.727,
+        "end": 6.437
+      },
+      {
+        "text": "Đo trọn chuỗi, rồi mới nói sẵn sàng.",
+        "start": 6.687,
+        "end": 9.631
+      }
+    ]
+  }
+}
