@@ -1,20 +1,14 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Dương – Hải Quân – Lên
+- Mã nhóm: DUONGHAIQUANLEN
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Xuân Dương | 202603955 | P1 | Hợp đồng CP1; phối hợp quy lỗi CP3; B1 giọng nói |
+| Nguyễn Văn Hải Quân | 202603994 | P2 | Đo CP2, so sánh CP4; điều phối hồ sơ CP5 |
+| Nguyễn Văn Lên | 202604007 | P4 | Sửa sản phẩm CP4: receipt, knowledge, memory, decide, act |
 
-| Mã | Vai | Dẫn chặng | Việc chính |
-| --- | --- | --- | --- |
-| P1 | Trưởng hợp đồng | CP1 (15–55′) | `starter/contracts.py`; mỗi ranh giới có ca đúng, thiếu, độc |
-| P2 | Trưởng đo | CP2, CP4 so cặp | `starter/full_chain.py`, `starter/compare.py`; mọi số có k, n, CI |
-| P3 | Trưởng quy lỗi | CP3 (90–125′) | `starter/attribution.py`; bảng nhãn trước/sau, lý do chọn chỗ sửa |
-| P4 | Trưởng sửa sản phẩm | CP4 (125–170′) | `product/*.py`; mỗi lỗi một commit, chạy lại `all` sau mỗi lỗi |
-| P5 | Trưởng hồ sơ và demo, điều phối | CP0, CP5, CP6 | `starter/readiness.py`, `READINESS.md`, `DEMO_SCRIPT.md`; giữ giờ và tag |
+MSHV đầy đủ theo danh sách nhóm: Nguyễn Xuân Dương `2A202603955`; Nguyễn Văn Hải Quân `2A202603994`; Nguyễn Văn Lên `2A202604007`. Cột MSHV và tên tệp cá nhân dùng phần chữ số theo quy định của lab.
 
-Nhóm 4 người: P2 kiêm P5. Nhóm 3 người: P1 kiêm P3, P2 kiêm P5. Ở CP4, cả nhóm cùng đọc bảng quy lỗi; P4 sửa, một người khác đọc lại diff trước khi commit.
-
-Điền tệp này trước phút 15. Cột MSHV chỉ ghi chữ số: `submit-check` dùng nó để tìm `submission/INDIVIDUAL/<MSHV>.md` của từng người, và chữ số cuối chọn lát cắt phân tích cá nhân.
+Ba thành viên cùng rà soát kết quả, hồ sơ và demo. P1 kiêm P3; P2 kiêm P5 theo hướng dẫn nhóm ba người.
